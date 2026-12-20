@@ -120,7 +120,30 @@ Nginx must be able to read `frontend/dist` and `backend/investment_pipeline/stat
 ## 8. Load the portfolio catalogues
 
 The prototype's 886 portfolios (SDG Intervention, SDG Indicator, Climate NAP 2021–2050,
-Digital/AI Sovereign, Draft) are imported from JSON or CSV exports:
+Digital/AI Sovereign, Draft) live in the old PHP site's MySQL table `investment_portfolio_tbl`.
+
+### From the old site's MySQL database (recommended)
+
+1. In cPanel → phpMyAdmin, open the old site's database, select `investment_portfolio_tbl`,
+   then **Export → Custom → Format: JSON** (CSV works too) and download the file.
+   Exporting only reads the table; nothing on the old site changes.
+2. Copy the file to the server and import it:
+
+```bash
+cd /var/www/iptds/backend/investment_pipeline
+sudo -u iptds ../.venv/bin/python manage.py import_nde_export /path/to/investment_portfolio_tbl.json --dry-run
+sudo -u iptds ../.venv/bin/python manage.py import_nde_export /path/to/investment_portfolio_tbl.json
+```
+
+Amounts are read from each portfolio's costing block and stored in whole units of its own
+currency: SDG figures are labelled **NRs billion**, Climate NAP figures **USD million**
+(stored with currency `USD`). If a label is wrong, override it per collection, e.g.
+`--unit nap="NRs billion"`. Draft and Sovereign portfolios carry no amounts. `--only nap`
+imports one collection. Re-running updates portfolios with the same `reference`.
+
+### From JSON or CSV files
+
+Catalogues prepared as plain JSON or CSV are imported with `import_portfolios`:
 
 ```bash
 cd /var/www/iptds/backend/investment_pipeline
