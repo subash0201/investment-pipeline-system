@@ -19,6 +19,7 @@ admin pass:JustSubash
 | `models.py` | User (email login, role, network profile), Project (with portfolio profile), StageHistory, ProjectSDG, SDGIndicator, ReadinessScore, StageRequest, RegistryEntry, RegistryActivity, PortfolioLike/Comment/Share, Community, CommunityMembership, CommunityPost, ServiceRequest |
 | `network_views.py`, `network_serializers.py` | The investment-network API |
 | `management/commands/import_portfolios.py` | Import catalogue portfolios from JSON/CSV |
+| `management/commands/import_nde_export.py` | Import portfolios from a phpMyAdmin export of the old site's `investment_portfolio_tbl` |
 | `workflow.py` | Stage transition rules, approval and rejection, registry ↔ stage syncing |
 | `serializers.py`, `views.py`, `urls.py` | The API |
 | `constants.py` | The 17 SDGs, actor types, collections, pillars, communities, portfolio sections, affinity matrix, catalogue links |
