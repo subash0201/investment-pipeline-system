@@ -55,8 +55,8 @@ Draft → Registered → Under Review → Pending Approval → Approved → Inve
                                           └→ Rejected → (resubmit) → Under Review
 ```
 
-| Move | Who | Conditions |
-|------|-----|------------|
+| Move               | Who                | Conditions |
+|------              |-----               |------------|
 | Draft → Registered | Owner, immediately | Name, and a description of 30+ characters |
 | Registered → Under Review | Owner requests, admin approves | No other open request |
 | Under Review → Pending Approval | Owner requests | SDGs tagged, score entered, latest score ≥ 70, no open request |
