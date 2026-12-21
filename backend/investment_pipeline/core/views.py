@@ -166,7 +166,6 @@ class ProjectViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['get', 'put'])
     def sdgs(self, request, pk=None):
-        """Screen 220: read or replace the project's SDG tags and indicators."""
         project = self.get_object()
         if request.method == 'PUT':
             serializer = SDGTagsSerializer(data=request.data)
@@ -205,7 +204,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
 
 
 class SDGDashboardView(APIView):
-    """Screen 221: tagged goals and indicator progress per project."""
+   
 
     def get(self, request):
         rows = []
@@ -225,7 +224,7 @@ class SDGDashboardView(APIView):
 # -- stage requests --#
 
 class StageRequestViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
-    """Screens 241/242 (create) and 330–333 (admin queue and decisions)."""
+    
     serializer_class = StageRequestSerializer
 
     def get_queryset(self):

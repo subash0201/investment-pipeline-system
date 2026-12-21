@@ -46,7 +46,7 @@ def open_request(project):
 
 
 def checklist(project):
-    """Conditions that must all hold before the next move can be requested."""
+ 
     stage = project.stage
     if stage not in NEXT_STAGE:
         return []
@@ -68,10 +68,7 @@ def checklist(project):
 
 @transaction.atomic
 def request_transition(project, user, to_stage=None, justification=''):
-    """Move the project on, or queue the move for an admin.
-
-    Returns (stage_request_or_None, requires_approval).
-    """
+  
     target = next_stage(project)
     if target is None:
         raise ValidationError({'to_stage': 'This project cannot be moved from its current stage.'})

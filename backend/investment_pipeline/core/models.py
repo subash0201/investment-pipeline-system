@@ -169,7 +169,6 @@ class Project(CodedModel):
         self.save(update_fields=['updated_at'])
 
     def move_to(self, stage, on=None):
-        """Change stage and keep the stage history in step."""
         on = on or timezone.localdate()
         self.history.filter(end_date__isnull=True).update(end_date=on)
         StageHistory.objects.create(project=self, stage=stage, start_date=on)

@@ -1,7 +1,5 @@
 # Backend — Django REST API
 
-Needs a PostgreSQL database: `CREATE DATABASE iptds;`, then copy `.env.example` to `.env`
-and set `POSTGRES_PASSWORD`.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -9,13 +7,11 @@ pip install -r requirements.txt
 cd investment_pipeline
 python manage.py migrate
 python manage.py seed_demo      # optional demo data
-        Seeded 5 users and 17 projects. Password for every account: Passw0rd!
-  User : sam.rivera@example.com
-  Admin: alex.morgan@example.com
 python manage.py runserver
 python manage.py test core      # 50 tests (the PostgreSQL user needs CREATEDB)
 ```
-
+Admin email: justsubash123@gmail.com
+admin pass:JustSubash
 ## Layout (`investment_pipeline/core/`)
 
 | File | Purpose |
