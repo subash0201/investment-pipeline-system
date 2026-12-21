@@ -124,7 +124,6 @@ How it fits the pipeline:
 - The portfolio profile (category, sector, reference, primary SDG, costing in NRs, and the written
   sections — purpose, objectives, risk register…) stays editable after registration; the name and
   description stay draft-only, as before.
-- Catalogue data is loaded with `python manage.py import_portfolios <file.json|csv>`, or straight from a
-  phpMyAdmin export of the old site's `investment_portfolio_tbl` with `python manage.py import_nde_export <file>`.
+- Catalogue data is loaded with `python manage.py import_portfolios <file.json|csv>`.
 - Recommendations score each portfolio on the member's actor type (an actor × collection affinity
   matrix blended with real engagement), SDG interests, followed collections and popularity.
